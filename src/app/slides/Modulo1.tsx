@@ -1,95 +1,46 @@
-import { Building2, Users, Target, Lightbulb } from 'lucide-react';
+import { Building2, CircleDollarSign, Route, Users } from 'lucide-react';
 
 export function Modulo1() {
   return (
-    <div className="w-full h-full overflow-auto p-4 sm:p-6 md:p-8 lg:p-12">
+    <div className="w-full h-full overflow-auto p-5 sm:p-8 lg:p-12">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-6 sm:mb-8 text-white flex items-center gap-2 sm:gap-3">
-          <Building2 className="size-6 sm:size-8 lg:size-10 text-cyan-400 flex-shrink-0" />
-          <span className="leading-tight">Módulo 1: Descripción de la Empresa</span>
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl mb-3 text-white flex items-center gap-3">
+          <Building2 className="size-8 lg:size-10 text-cyan-400" />
+          Empresa y propuesta de valor
         </h1>
+        <p className="text-slate-300 text-base sm:text-lg mb-8 max-w-5xl">
+          TripFlow centraliza la planificación, reserva y pago de actividades turísticas en Costa Rica, conectando turistas digitales con proveedores locales.
+        </p>
 
-        <div className="grid gap-4 sm:gap-6">
-          {/* Nombre y Descripción */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/20">
-            <h2 className="text-xl sm:text-2xl mb-3 sm:mb-4 text-cyan-300 flex items-center gap-2">
-              <Building2 className="size-5 sm:size-6 flex-shrink-0" />
-              Nombre y Descripción
-            </h2>
-            <p className="text-slate-200 text-base sm:text-lg leading-relaxed mb-3 sm:mb-4">
-              <span className="text-white">TripFlow Costa Rica S.A.</span> es una empresa tecnológica orientada al desarrollo de una plataforma digital integral para la planificación, personalización y reserva de experiencias turísticas en Costa Rica.
-            </p>
-            <p className="text-slate-200 leading-relaxed text-sm sm:text-base">
-              La plataforma permite a los turistas ingresar sus preferencias de viaje y genera itinerarios personalizados mediante algoritmos de recomendación con IA. Integra sistema de reservas y pagos dentro de la misma plataforma, actuando como intermediario entre turistas y proveedores locales.
-            </p>
-          </div>
-
-          {/* Sector */}
-          <div className="bg-gradient-to-r from-blue-600/20 to-cyan-600/20 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-blue-400/30">
-            <h2 className="text-xl sm:text-2xl mb-2 sm:mb-3 text-cyan-300">
-              📊 Sector
-            </h2>
-            <p className="text-white text-base sm:text-lg">
-              <span className="text-cyan-400">Turismo</span> — Subsector: <span className="text-blue-300">Tecnología aplicada al turismo (TravelTech)</span>
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-4 sm:gap-6">
-            {/* Público Objetivo Primario */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/20">
-              <h2 className="text-xl sm:text-2xl mb-3 sm:mb-4 text-cyan-300 flex items-center gap-2">
-                <Users className="size-5 sm:size-6 flex-shrink-0" />
-                Público Primario
-              </h2>
-              <ul className="text-slate-200 space-y-2 text-sm sm:text-base">
-                <li className="flex items-start gap-2">
-                  <span className="text-cyan-400 mt-1 flex-shrink-0">•</span>
-                  <span>Turistas internacionales que visitan Costa Rica</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-cyan-400 mt-1 flex-shrink-0">•</span>
-                  <span>Viajeros independientes entre 18 y 45 años</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-cyan-400 mt-1 flex-shrink-0">•</span>
-                  <span>Usuarios digitales que prefieren autogestionar su experiencia</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Público Objetivo Secundario */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/20">
-              <h2 className="text-xl sm:text-2xl mb-3 sm:mb-4 text-cyan-300 flex items-center gap-2">
-                <Target className="size-5 sm:size-6 flex-shrink-0" />
-                Público Secundario
-              </h2>
-              <ul className="text-slate-200 space-y-2 text-sm sm:text-base">
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-400 mt-1 flex-shrink-0">•</span>
-                  <span>Empresas turísticas locales</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-400 mt-1 flex-shrink-0">•</span>
-                  <span>Guías independientes y operadores de tours</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-400 mt-1 flex-shrink-0">•</span>
-                  <span>Hoteles y alojamientos</span>
-                </li>
-              </ul>
+        <div className="grid lg:grid-cols-[1fr_1.2fr] gap-6">
+          <div className="rounded-xl border border-cyan-300/30 bg-cyan-500/15 p-6">
+            <h2 className="text-cyan-200 text-2xl mb-4">La necesidad</h2>
+            <div className="space-y-4 text-slate-200">
+              <p>Los turistas comparan información dispersa, pagos separados, reseñas inconsistentes y barreras de idioma.</p>
+              <p>Los proveedores pequeños dependen de redes sociales o plataformas globales donde compiten con poca visibilidad.</p>
             </div>
           </div>
 
-          {/* Propuesta de Valor */}
-          <div className="bg-gradient-to-br from-cyan-600/30 to-blue-600/30 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-cyan-400/40">
-            <h2 className="text-xl sm:text-2xl mb-3 sm:mb-4 text-white flex items-center gap-2">
-              <Lightbulb className="size-5 sm:size-6 text-yellow-400 flex-shrink-0" />
-              Propuesta de Valor
-            </h2>
-            <p className="text-slate-100 text-base sm:text-lg leading-relaxed">
-              TripFlow ofrece una <span className="text-cyan-300">solución integral</span> que centraliza la planificación, organización y ejecución de viajes en una sola plataforma digital. Su propuesta se basa en la <span className="text-cyan-300">automatización de itinerarios personalizados</span> con IA y en la <span className="text-cyan-300">integración de reservas y pagos</span>, permitiendo completar todo el proceso —desde la planificación hasta la reserva— dentro de un mismo entorno digital.
-            </p>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {[
+              { icon: Route, title: 'Itinerarios personalizados', text: 'Según fechas, presupuesto, ubicación, preferencias y ritmo de viaje.' },
+              { icon: CircleDollarSign, title: 'Reservas y pagos', text: 'Confirmación dentro del mismo entorno digital, con menos fricción.' },
+              { icon: Users, title: 'Marketplace local', text: 'Registro de guías, hoteles, tours y experiencias con planes accesibles.' },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="rounded-xl bg-white/10 border border-white/15 p-5">
+                <Icon className="size-8 text-cyan-300 mb-4" />
+                <h3 className="text-white text-xl mb-2">{title}</h3>
+                <p className="text-slate-300 text-sm leading-relaxed">{text}</p>
+              </div>
+            ))}
           </div>
+        </div>
+
+        <div className="mt-6 rounded-xl border border-blue-300/30 bg-blue-500/15 p-6">
+          <h2 className="text-white text-2xl mb-3">Tesis del proyecto</h2>
+          <p className="text-slate-200 text-lg leading-relaxed">
+            La empresa solo es viable si combina eficiencia digital con confianza: protección de datos, IA transparente, empleo formal y beneficios reales para proveedores turísticos locales.
+          </p>
         </div>
       </div>
     </div>

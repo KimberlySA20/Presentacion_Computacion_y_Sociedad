@@ -1,163 +1,74 @@
-import { Calculator, TrendingUp, Shield, Gift } from 'lucide-react';
+import { Calculator, Laptop, Shield, Users } from 'lucide-react';
+
+const payroll = [
+  ['Gerente General', '1', '₡13.97M'],
+  ['Desarrolladores de Software', '3', '₡34.52M'],
+  ['Soporte / Atención al Cliente', '3', '₡28.61M'],
+  ['Administrativo / Finanzas', '2', '₡21.37M'],
+];
 
 export function Modulo5() {
   return (
-    <div className="size-full overflow-auto p-8 md:p-12">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl md:text-5xl mb-8 text-white flex items-center gap-3">
-          <Calculator className="size-10 text-cyan-400" />
-          Módulo 5: Cálculo de Planilla
+    <div className="w-full h-full overflow-auto p-4 sm:p-6 lg:p-8">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl mb-2 text-white flex items-center gap-3">
+          <Calculator className="size-8 lg:size-10 text-cyan-400" />
+          Planilla y presupuesto anual
         </h1>
-
-        <p className="text-slate-200 text-lg mb-8">
-          Incluye salarios base, cargas sociales obligatorias (CCSS 26.67%), seguro de riesgos (INS 2%) y aguinaldo
+        <p className="text-slate-300 text-base sm:text-lg mb-5 max-w-5xl">
+          La formalidad tiene costo, pero también protege derechos laborales y da credibilidad ante usuarios, proveedores e inversionistas.
         </p>
 
-        <div className="grid gap-6">
-          {/* Tabla de costos por puesto */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden border border-white/20">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead className="bg-blue-600/30">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-white">Posición</th>
-                    <th className="px-4 py-3 text-center text-white">Cant.</th>
-                    <th className="px-4 py-3 text-right text-white">Salario Mensual</th>
-                    <th className="px-4 py-3 text-right text-white">Costo Total Anual</th>
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-6">
+          <div className="rounded-xl overflow-hidden border border-white/15 bg-white/10">
+            <table className="w-full text-left">
+              <thead className="bg-blue-600/30 text-white">
+                <tr>
+                  <th className="px-4 py-3">Puesto</th>
+                  <th className="px-4 py-3 text-center">Cant.</th>
+                  <th className="px-4 py-3 text-right">Costo anual</th>
+                </tr>
+              </thead>
+              <tbody className="text-slate-200">
+                {payroll.map(([role, count, amount]) => (
+                  <tr key={role} className="border-t border-white/10">
+                    <td className="px-4 py-2.5">{role}</td>
+                    <td className="px-4 py-2.5 text-center">{count}</td>
+                    <td className="px-4 py-2.5 text-right text-white">{amount}</td>
                   </tr>
-                </thead>
-                <tbody className="text-slate-200">
-                  <tr className="border-b border-white/10">
-                    <td className="px-4 py-3">Gerente General</td>
-                    <td className="px-4 py-3 text-center">1</td>
-                    <td className="px-4 py-3 text-right text-cyan-300">₡850,000</td>
-                    <td className="px-4 py-3 text-right text-white">₡13,974,340</td>
-                  </tr>
-                  <tr className="border-b border-white/10">
-                    <td className="px-4 py-3">Desarrolladores de Software</td>
-                    <td className="px-4 py-3 text-center">3</td>
-                    <td className="px-4 py-3 text-right text-cyan-300">₡700,000</td>
-                    <td className="px-4 py-3 text-right text-white">₡34,524,840</td>
-                  </tr>
-                  <tr className="border-b border-white/10">
-                    <td className="px-4 py-3">Soporte Técnico / Atención Cliente</td>
-                    <td className="px-4 py-3 text-center">3</td>
-                    <td className="px-4 py-3 text-right text-cyan-300">₡580,000</td>
-                    <td className="px-4 py-3 text-right text-white">₡28,606,296</td>
-                  </tr>
-                  <tr className="border-b border-white/10">
-                    <td className="px-4 py-3">Administrativo / Finanzas</td>
-                    <td className="px-4 py-3 text-center">2</td>
-                    <td className="px-4 py-3 text-right text-cyan-300">₡650,000</td>
-                    <td className="px-4 py-3 text-right text-white">₡21,372,520</td>
-                  </tr>
-                  <tr className="bg-blue-600/20">
-                    <td className="px-4 py-3 text-white">TOTAL</td>
-                    <td className="px-4 py-3 text-center text-white">9</td>
-                    <td className="px-4 py-3 text-right text-cyan-300">₡5,990,000</td>
-                    <td className="px-4 py-3 text-right text-white text-xl">₡98,477,996</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+                ))}
+                <tr className="bg-cyan-500/15 border-t border-cyan-300/20">
+                  <td className="px-4 py-3 text-white">Total planilla</td>
+                  <td className="px-4 py-3 text-center text-white">9</td>
+                  <td className="px-4 py-3 text-right text-cyan-200 text-xl">₡98.48M</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          {/* Desglose de conceptos */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-              <h3 className="text-xl text-cyan-300 mb-4 flex items-center gap-2">
-                <TrendingUp className="size-6" />
-                Desglose de Conceptos Anuales
-              </h3>
-              <div className="space-y-3 text-slate-200">
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span>Salarios totales (12 meses)</span>
-                  <span className="text-white">₡71,880,000</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span className="flex items-center gap-2">
-                    <Shield className="size-4 text-blue-400" />
-                    CCSS (26.67%)
-                  </span>
-                  <span className="text-white">₡19,170,396</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span className="flex items-center gap-2">
-                    <Shield className="size-4 text-green-400" />
-                    INS (2%)
-                  </span>
-                  <span className="text-white">₡1,437,600</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span className="flex items-center gap-2">
-                    <Gift className="size-4 text-yellow-400" />
-                    Aguinaldo
-                  </span>
-                  <span className="text-white">₡5,990,000</span>
-                </div>
-                <div className="flex justify-between items-center pt-2 text-lg">
-                  <span className="text-cyan-300">TOTAL</span>
-                  <span className="text-white">₡98,477,996</span>
-                </div>
-              </div>
+          <div className="grid gap-4">
+            <div className="rounded-xl border border-cyan-300/30 bg-cyan-500/15 p-4">
+              <Users className="size-7 text-cyan-300 mb-2" />
+              <p className="text-slate-300 text-sm">Costo mensual promedio</p>
+              <p className="text-white text-4xl">₡8.21M</p>
             </div>
-
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-              <h3 className="text-xl text-cyan-300 mb-4">
-                Costos Mensuales Promedio
-              </h3>
-              <div className="space-y-3 text-slate-200">
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span>Salarios (9 empleados)</span>
-                  <span className="text-white">₡5,990,000</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span>CCSS mensual</span>
-                  <span className="text-white">₡1,597,533</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span>Diciembre (+ aguinaldo)</span>
-                  <span className="text-yellow-300">₡13,577,533</span>
-                </div>
-                <div className="flex justify-between items-center pb-2 border-b border-white/10">
-                  <span>INS (pago anual)</span>
-                  <span className="text-white">₡1,437,600</span>
-                </div>
-                <div className="flex justify-between items-center pt-2 text-lg">
-                  <span className="text-cyan-300">Promedio mensual</span>
-                  <span className="text-white">₡8,206,500</span>
-                </div>
-              </div>
+            <div className="rounded-xl border border-blue-300/30 bg-blue-500/15 p-4">
+              <Shield className="size-7 text-blue-300 mb-2" />
+              <p className="text-slate-300 text-sm">CCSS anual estimada</p>
+              <p className="text-white text-4xl">₡19.17M</p>
+            </div>
+            <div className="rounded-xl border border-purple-300/30 bg-purple-500/15 p-4">
+              <Laptop className="size-7 text-purple-300 mb-2" />
+              <p className="text-slate-300 text-sm">Inversión total año 1</p>
+              <p className="text-white text-4xl">₡135.25M</p>
             </div>
           </div>
+        </div>
 
-          {/* Fondo de contingencia */}
-          <div className="bg-gradient-to-br from-yellow-600/30 to-orange-600/30 backdrop-blur-sm rounded-xl p-6 border border-yellow-400/40">
-            <h3 className="text-xl text-white mb-3 flex items-center gap-2">
-              <Shield className="size-6 text-yellow-400" />
-              Fondo de Contingencia Laboral
-            </h3>
-            <div className="grid md:grid-cols-2 gap-4 text-slate-200">
-              <div>
-                <p className="text-slate-300 mb-1">Reserva mensual</p>
-                <p className="text-2xl text-white">₡125,000</p>
-                <p className="text-sm text-slate-300">Para maternidad e incapacidades</p>
-              </div>
-              <div>
-                <p className="text-slate-300 mb-1">Reserva anual</p>
-                <p className="text-2xl text-white">₡1,500,000</p>
-                <p className="text-sm text-slate-300">Costos operativos e indirectos</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Total destacado */}
-          <div className="bg-gradient-to-br from-cyan-600/30 to-blue-600/30 backdrop-blur-sm rounded-xl p-8 border border-cyan-400/40 text-center">
-            <h3 className="text-2xl text-white mb-4">Costo Total de Planilla Anual</h3>
-            <div className="text-6xl text-cyan-300 mb-3">₡98.5M</div>
-            <p className="text-slate-200 text-lg">Aproximadamente ₡8.2M mensuales</p>
-            <p className="text-slate-300 text-sm mt-2">Representa el 82% del presupuesto operativo total</p>
-          </div>
+        <div className="mt-4 rounded-xl bg-white/10 border border-white/15 p-5">
+          <p className="text-slate-200 leading-relaxed">
+            Lectura crítica: 82% del presupuesto operativo es capital humano; el modelo depende de empleo formal, aguinaldo, CCSS, INS y fondo laboral de ₡1.5M anual.
+          </p>
         </div>
       </div>
     </div>

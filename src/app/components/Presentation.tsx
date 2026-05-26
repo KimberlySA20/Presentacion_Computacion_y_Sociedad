@@ -9,18 +9,22 @@ import { Modulo4 } from '../slides/Modulo4';
 import { Modulo5 } from '../slides/Modulo5';
 import { Modulo6 } from '../slides/Modulo6';
 import { Modulo7 } from '../slides/Modulo7';
+import { LegislacionInformatica } from '../slides/LegislacionInformatica';
+import { ModeloSolidario } from '../slides/ModeloSolidario';
 import { Conclusiones } from '../slides/Conclusiones';
 
 const slides = [
   { component: Portada, title: 'Portada' },
-  { component: Modulo1, title: 'Módulo 1: Empresa' },
-  { component: Modulo2, title: 'Módulo 2: Tipo de Sociedad' },
-  { component: Modulo3, title: 'Módulo 3: Formalización' },
-  { component: Modulo4, title: 'Módulo 4: Estructura Organizacional' },
-  { component: Modulo5, title: 'Módulo 5: Cálculo de Planilla' },
-  { component: Modulo6, title: 'Módulo 6: Presupuesto Total' },
-  { component: Modulo7, title: 'Módulo 7: Tecnología' },
-  { component: Conclusiones, title: 'Conclusiones' },
+  { component: Modulo1, title: 'Empresa y valor' },
+  { component: Modulo2, title: 'Constitución legal' },
+  { component: Modulo3, title: 'Registros y operación' },
+  { component: Modulo4, title: 'Canvas y MVP' },
+  { component: Modulo5, title: 'Planilla y presupuesto' },
+  { component: Modulo6, title: 'Tecnología e IA' },
+  { component: Modulo7, title: 'Análisis ético' },
+  { component: LegislacionInformatica, title: 'Legislación informática' },
+  { component: ModeloSolidario, title: 'CCSS y valor social' },
+  { component: Conclusiones, title: 'Cierre crítico' },
 ];
 
 export function Presentation() {
@@ -117,12 +121,6 @@ export function Presentation() {
           </button>
         </div>
 
-        {/* Slide Counter */}
-        <div className="text-center mt-1 sm:mt-2">
-          <span className="text-slate-400 text-xs sm:text-sm">
-            {currentSlide + 1} / {slides.length} — <span className="hidden sm:inline">{slides[currentSlide].title}</span><span className="sm:hidden">Slide {currentSlide + 1}</span>
-          </span>
-        </div>
       </div>
     </div>
   );
