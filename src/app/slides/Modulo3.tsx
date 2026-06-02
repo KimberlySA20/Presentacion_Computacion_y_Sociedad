@@ -1,186 +1,47 @@
-import { FileText, Clock, DollarSign } from 'lucide-react';
+import { Building, CircleDollarSign, FileCheck2, Landmark, ShieldCheck } from 'lucide-react';
+
+const steps = [
+  { name: 'Registro Nacional', detail: 'Cédula jurídica y sociedad constituida', cost: '₡200 mil - ₡350 mil', icon: Landmark },
+  { name: 'Hacienda ATV', detail: 'Contribuyente activo y factura electrónica', cost: 'Gratuito', icon: FileCheck2 },
+  { name: 'CCSS', detail: 'Registro patronal y afiliación de trabajadores', cost: '26.67% planilla', icon: ShieldCheck },
+  { name: 'INS', detail: 'Póliza de Riesgos del Trabajo', cost: '₡1.2M - ₡1.6M', icon: ShieldCheck },
+  { name: 'Patente Municipal', detail: 'Licencia comercial según ubicación', cost: '₡50 mil - ₡150 mil', icon: Building },
+];
 
 export function Modulo3() {
   return (
-    <div className="w-full h-full overflow-auto p-4 sm:p-6 md:p-8 lg:p-12">
+    <div className="w-full h-full overflow-auto p-6 sm:p-8 lg:p-12">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-6 sm:mb-8 text-white flex items-center gap-2 sm:gap-3">
-          <FileText className="size-6 sm:size-8 lg:size-10 text-cyan-400 flex-shrink-0" />
-          <span className="leading-tight">Módulo 3: Formalización de la Empresa</span>
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl mb-8 text-white flex items-center gap-3">
+          <FileCheck2 className="size-9 text-cyan-300" />
+          Ruta de formalización en Costa Rica
         </h1>
 
-        <div className="grid gap-4 sm:gap-6">
-          {/* 1. Registro Nacional */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/20">
-            <h3 className="text-lg sm:text-xl text-cyan-300 mb-3">
-              1. Inscripción en el Registro Nacional
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-slate-200">
-              <div className="min-w-0">
-                <p className="text-slate-400 text-xs sm:text-sm mb-1">Entidad</p>
-                <p className="text-white text-sm sm:text-base">Registro Nacional de Costa Rica</p>
+        <div className="grid lg:grid-cols-5 gap-4">
+          {steps.map(({ name, detail, cost, icon: Icon }) => (
+            <div key={name} className="bg-white/10 rounded-lg p-5 border border-white/15">
+              <div className="size-11 rounded-lg bg-cyan-400/15 text-cyan-200 grid place-items-center mb-4">
+                <Icon className="size-6" />
               </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <Clock className="size-4 sm:size-5 text-blue-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Plazo</p>
-                  <p className="text-white text-sm">5-10 días hábiles</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <DollarSign className="size-4 sm:size-5 text-green-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Costo</p>
-                  <p className="text-white text-sm">₡200,000 - ₡350,000</p>
-                </div>
-              </div>
+              <h3 className="text-lg text-white mb-2">{name}</h3>
+              <p className="text-slate-300 text-sm min-h-14">{detail}</p>
+              <p className="text-cyan-200 mt-4 text-sm">{cost}</p>
             </div>
-            <div className="mt-3 sm:mt-4 p-3 bg-blue-500/10 rounded-lg border border-blue-400/30">
-              <p className="text-slate-200 text-xs sm:text-sm">
-                <span className="text-cyan-300">Resultado:</span> Cédula jurídica y sociedad legalmente constituida
-              </p>
-            </div>
+          ))}
+        </div>
+
+        <div className="mt-7 grid lg:grid-cols-[0.8fr_1.2fr] gap-5">
+          <div className="bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 rounded-lg p-7 border border-emerald-300/30">
+            <CircleDollarSign className="size-8 text-emerald-200 mb-3" />
+            <p className="text-slate-300 mb-1">Costo inicial estimado</p>
+            <h2 className="text-4xl text-white">₡1.45M - ₡2.10M</h2>
           </div>
 
-          {/* 2. Hacienda */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/20">
-            <h3 className="text-lg sm:text-xl text-cyan-300 mb-3">
-              2. Inscripción en Hacienda (ATV)
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-slate-200">
-              <div className="min-w-0">
-                <p className="text-slate-400 text-xs sm:text-sm mb-1">Entidad</p>
-                <p className="text-white text-sm sm:text-base">Ministerio de Hacienda</p>
-              </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <Clock className="size-4 sm:size-5 text-blue-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Plazo</p>
-                  <p className="text-white text-sm">Inmediato (en línea)</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <DollarSign className="size-4 sm:size-5 text-green-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Costo</p>
-                  <p className="text-white text-sm">Gratuito</p>
-                </div>
-              </div>
-            </div>
-            <div className="mt-3 sm:mt-4 p-3 bg-blue-500/10 rounded-lg border border-blue-400/30">
-              <p className="text-slate-200 text-xs sm:text-sm">
-                <span className="text-cyan-300">Resultado:</span> Registro como contribuyente y autorización para emitir facturas electrónicas
-              </p>
-            </div>
-          </div>
-
-          {/* 3. CCSS */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/20">
-            <h3 className="text-lg sm:text-xl text-cyan-300 mb-3">
-              3. Inscripción en la CCSS
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-slate-200">
-              <div className="min-w-0">
-                <p className="text-slate-400 text-xs sm:text-sm mb-1">Entidad</p>
-                <p className="text-white text-sm sm:text-base">Caja Costarricense de Seguro Social</p>
-              </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <Clock className="size-4 sm:size-5 text-blue-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Plazo</p>
-                  <p className="text-white text-sm">5-10 días hábiles</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <DollarSign className="size-4 sm:size-5 text-green-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Costo</p>
-                  <p className="text-white text-sm">Gratuito (registro)</p>
-                </div>
-              </div>
-            </div>
-            <div className="mt-3 sm:mt-4 p-3 bg-blue-500/10 rounded-lg border border-blue-400/30">
-              <p className="text-slate-200 text-xs sm:text-sm">
-                <span className="text-cyan-300">Cargas sociales posteriores:</span> ≈ 26.67% de la planilla
-              </p>
-            </div>
-          </div>
-
-          {/* 4. INS */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/20">
-            <h3 className="text-lg sm:text-xl text-cyan-300 mb-3">
-              4. Inscripción en el INS
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-slate-200">
-              <div className="min-w-0">
-                <p className="text-slate-400 text-xs sm:text-sm mb-1">Entidad</p>
-                <p className="text-white text-sm sm:text-base">Instituto Nacional de Seguros</p>
-              </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <Clock className="size-4 sm:size-5 text-blue-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Plazo</p>
-                  <p className="text-white text-sm">5-10 días hábiles</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <DollarSign className="size-4 sm:size-5 text-green-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Costo anual</p>
-                  <p className="text-white text-sm">₡1.2M - ₡1.6M</p>
-                </div>
-              </div>
-            </div>
-            <div className="mt-3 sm:mt-4 p-3 bg-blue-500/10 rounded-lg border border-blue-400/30">
-              <p className="text-slate-200 text-xs sm:text-sm">
-                <span className="text-cyan-300">Seguro:</span> Riesgos del Trabajo (1-3% de la planilla anual)
-              </p>
-            </div>
-          </div>
-
-          {/* 5. Patente */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/20">
-            <h3 className="text-lg sm:text-xl text-cyan-300 mb-3">
-              5. Patente Municipal
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-slate-200">
-              <div className="min-w-0">
-                <p className="text-slate-400 text-xs sm:text-sm mb-1">Entidad</p>
-                <p className="text-white text-sm sm:text-base">Municipalidad (según ubicación)</p>
-              </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <Clock className="size-4 sm:size-5 text-blue-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Plazo</p>
-                  <p className="text-white text-sm">5-15 días hábiles</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 min-w-0">
-                <DollarSign className="size-4 sm:size-5 text-green-400 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-slate-400 text-xs sm:text-sm">Costo</p>
-                  <p className="text-white text-sm">₡50,000 - ₡150,000</p>
-                </div>
-              </div>
-            </div>
-            <div className="mt-3 sm:mt-4 p-3 bg-blue-500/10 rounded-lg border border-blue-400/30">
-              <p className="text-slate-200 text-xs sm:text-sm">
-                <span className="text-cyan-300">Renovación:</span> Anual
-              </p>
-            </div>
-          </div>
-
-          {/* Resumen Total */}
-          <div className="bg-gradient-to-br from-cyan-600/30 to-blue-600/30 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-cyan-400/40">
-            <h3 className="text-lg sm:text-xl text-white mb-3 sm:mb-4 flex items-center gap-2">
-              <DollarSign className="size-5 sm:size-7 text-green-400 flex-shrink-0" />
-              Resumen de Costos de Formalización
-            </h3>
-            <div className="text-2xl sm:text-3xl text-white mb-2">
-              ₡1,450,000 - ₡2,100,000
-            </div>
-            <p className="text-slate-200 text-sm sm:text-base">
-              Inversión inicial aproximada (costos legales + seguros obligatorios + permisos)
+          <div className="bg-slate-900/55 rounded-lg p-7 border border-white/15">
+            <h2 className="text-2xl text-cyan-200 mb-3">Resultado esperado</h2>
+            <p className="text-slate-100 text-lg leading-relaxed">
+              Una empresa legalmente constituida, autorizada para facturar, contratar personal,
+              operar con seguros obligatorios y presentar una imagen confiable ante turistas, proveedores e inversionistas.
             </p>
           </div>
         </div>

@@ -1,111 +1,67 @@
-import { Scale, TrendingUp, Globe, Users2, CheckCircle } from 'lucide-react';
+import { BadgeCheck, Globe2, Scale, TrendingUp, Users2 } from 'lucide-react';
+
+const reasons = [
+  {
+    title: 'Crecimiento',
+    icon: TrendingUp,
+    text: 'Permite expandir servicios, incorporar inversión y sostener una estructura preparada para escalar.',
+  },
+  {
+    title: 'Inversión',
+    icon: Users2,
+    text: 'La emisión de acciones facilita atraer capital para plataforma, marketing y operación.',
+  },
+  {
+    title: 'Operación internacional',
+    icon: Globe2,
+    text: 'Se ajusta al trabajo con turistas internacionales, pagos digitales y eventual expansión regional.',
+  },
+];
 
 export function Modulo2() {
   return (
-    <div className="size-full overflow-auto p-8 md:p-12">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl md:text-5xl mb-8 text-white flex items-center gap-3">
-          <Scale className="size-10 text-cyan-400" />
-          Módulo 2: Tipo de Sociedad
+    <div className="w-full h-full overflow-auto p-6 sm:p-8 lg:p-12">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl mb-8 text-white flex items-center gap-3">
+          <Scale className="size-9 text-cyan-300" />
+          Tipo de empresa y registros clave
         </h1>
 
-        {/* Tipo elegido */}
-        <div className="bg-gradient-to-r from-cyan-600/30 to-blue-600/30 backdrop-blur-sm rounded-xl p-8 border border-cyan-400/40 mb-8">
-          <h2 className="text-3xl mb-3 text-white">
-            Sociedad Anónima (S.A.)
-          </h2>
-          <p className="text-slate-200 text-lg">
-            Figura legal elegida para la constitución de TripFlow Costa Rica
+        <div className="bg-gradient-to-r from-cyan-500/20 to-sky-500/20 rounded-lg p-7 border border-cyan-300/30 mb-6">
+          <p className="text-slate-300 mb-2">Figura elegida</p>
+          <h2 className="text-4xl text-white mb-3">Sociedad Anónima (S.A.)</h2>
+          <p className="text-slate-100 text-lg">
+            Es la forma societaria más adecuada para una plataforma tecnológica con proyección de crecimiento,
+            participación de inversionistas y operaciones digitales con alcance internacional.
           </p>
         </div>
 
-        {/* Justificación */}
-        <h2 className="text-2xl mb-6 text-cyan-300">
-          Justificación de la Elección
-        </h2>
-
-        <div className="grid gap-6">
-          {/* 1. Crecimiento */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-            <div className="flex items-start gap-4">
-              <div className="bg-cyan-500/20 p-3 rounded-lg">
-                <TrendingUp className="size-8 text-cyan-400" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-xl text-white mb-2">
-                  1. Crecimiento y Proyección del Negocio
-                </h3>
-                <p className="text-slate-200 leading-relaxed">
-                  Este tipo de empresa requiere una estructura que le permita expandirse, incorporar nuevos servicios y adaptarse a la demanda del mercado. La Sociedad Anónima facilita este proceso, ya que está pensada para empresas con proyección de crecimiento y mayor alcance.
-                </p>
-              </div>
+        <div className="grid md:grid-cols-3 gap-4 mb-6">
+          {reasons.map(({ title, text, icon: Icon }) => (
+            <div key={title} className="bg-white/10 rounded-lg p-5 border border-white/15">
+              <Icon className="size-7 text-cyan-300 mb-3" />
+              <h3 className="text-xl text-white mb-2">{title}</h3>
+              <p className="text-slate-300">{text}</p>
             </div>
-          </div>
+          ))}
+        </div>
 
-          {/* 2. Inversión */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-            <div className="flex items-start gap-4">
-              <div className="bg-blue-500/20 p-3 rounded-lg">
-                <Users2 className="size-8 text-blue-400" />
+        <div className="bg-slate-900/55 rounded-lg p-6 border border-white/15">
+          <h2 className="text-2xl text-cyan-200 mb-4 flex items-center gap-3">
+            <BadgeCheck className="size-7" />
+            Registros adicionales relevantes
+          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-slate-100">
+            {['RTBF', 'Marca y nombre comercial', 'Declaratoria turística ICT', 'Registro PYME MEIC', 'Cumplimiento PRODHAB'].map((item) => (
+              <div key={item} className="rounded-lg bg-white/5 border border-white/10 p-4">
+                {item}
               </div>
-              <div className="flex-1">
-                <h3 className="text-xl text-white mb-2">
-                  2. Acceso a Inversión
-                </h3>
-                <p className="text-slate-200 leading-relaxed mb-3">
-                  Una de las principales ventajas de la S.A. es que permite la participación de inversionistas mediante la compra de acciones. Esto resulta importante ya que en etapas futuras podría requerir financiamiento para:
-                </p>
-                <ul className="text-slate-200 space-y-1.5 ml-4">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="size-4 text-cyan-400" />
-                    Mejorar la plataforma
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="size-4 text-cyan-400" />
-                    Invertir en marketing
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="size-4 text-cyan-400" />
-                    Ampliar sus operaciones
-                  </li>
-                </ul>
-              </div>
-            </div>
+            ))}
           </div>
-
-          {/* 3. Internacional */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-            <div className="flex items-start gap-4">
-              <div className="bg-purple-500/20 p-3 rounded-lg">
-                <Globe className="size-8 text-purple-400" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-xl text-white mb-2">
-                  3. Enfoque Internacional
-                </h3>
-                <p className="text-slate-200 leading-relaxed">
-                  TripFlow está orientada también a turistas internacionales, lo que implica trabajar con pagos digitales y servicios en diferentes ubicaciones. La S.A. permite manejar este tipo de operaciones de forma más adecuada, especialmente si en el futuro se desea expandir el negocio fuera de Costa Rica.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* 4. Organización */}
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-            <div className="flex items-start gap-4">
-              <div className="bg-green-500/20 p-3 rounded-lg">
-                <Scale className="size-8 text-green-400" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-xl text-white mb-2">
-                  4. Organización Administrativa
-                </h3>
-                <p className="text-slate-200 leading-relaxed">
-                  Este tipo de sociedad permite establecer una estructura organizativa clara, con roles definidos como la Junta Directiva y la Gerencia. Esto facilita la toma de decisiones y el manejo eficiente de la empresa.
-                </p>
-              </div>
-            </div>
-          </div>
+          <p className="text-slate-300 mt-4">
+            Estos registros refuerzan transparencia, protección de marca, legitimidad turística,
+            acceso a apoyo PYME y cumplimiento de protección de datos.
+          </p>
         </div>
       </div>
     </div>
